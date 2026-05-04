@@ -344,24 +344,24 @@ curl -X POST http://localhost:8080/auth/login \
 ### Deployment Info
 
 **Production Server:**
-- **AWS EC2 Instance URL**: `http://3.26.9.134:8080`
-- **Base API Endpoint**: `http://3.26.9.134:8080/auth`
-- **Register Endpoint**: `http://3.26.9.134:8080/auth/register`
-- **Login Endpoint**: `http://3.26.9.134:8080/auth/login`
+- **AWS EC2 Instance URL**: `http://52.62.62.209:8080`
+- **Base API Endpoint**: `http://52.62.62.209:8080/auth`
+- **Register Endpoint**: `http://52.62.62.209:8080/auth/register`
+- **Login Endpoint**: `http://52.62.62.209:8080/auth/login`
 
 **Database:**
 - MongoDB Atlas (Cloud MongoDB)
 - Connection via environment variables
 
 **WebSocket Connection:**
-- WebSocket URL: `ws://3.26.9.134:8080/ws-chat`
+- WebSocket URL: `ws://52.62.62.209:8080/ws-chat`
 
 ### Accessing Production Server
 
 #### 1. Register a New User
 
 ```bash
-curl -X POST http://3.26.9.134:8080/auth/register \
+curl -X POST http://52.62.62.209:8080/auth/register \
   -H "Content-Type: application/json" \
   -d '{
     "username": "testuser",
@@ -373,7 +373,7 @@ curl -X POST http://3.26.9.134:8080/auth/register \
 #### 2. Login User
 
 ```bash
-curl -X POST http://3.26.9.134:8080/auth/login \
+curl -X POST http://52.62.62.209:8080/auth/login \
   -H "Content-Type: application/json" \
   -d '{
     "username": "testuser",
@@ -384,7 +384,7 @@ curl -X POST http://3.26.9.134:8080/auth/login \
 #### 3. Use JWT Token for API Requests
 
 ```bash
-curl -X GET "http://3.26.9.134:8080/api/chats/user456?page=0&size=20" \
+curl -X GET "http://52.62.62.209:8080/api/chats/user456?page=0&size=20" \
   -H "Authorization: Bearer {YOUR_JWT_TOKEN_HERE}"
 ```
 
@@ -392,7 +392,7 @@ curl -X GET "http://3.26.9.134:8080/api/chats/user456?page=0&size=20" \
 
 ```javascript
 // In browser console
-const socket = new SockJS('http://3.26.9.134:8080/ws-chat');
+const socket = new SockJS('http://52.62.62.209:8080/ws-chat');
 const stompClient = Stomp.over(socket);
 
 stompClient.connect({}, function(frame) {
